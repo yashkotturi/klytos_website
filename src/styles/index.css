@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens ("sleek"): warm off-white surfaces, near-black ink, deep Klytos violet as the
+ * brand colour and the logo's sky blue as a sparing accent. Status colours double as map pins.
+ */
+@theme {
+  --color-ink: #16141f;
+  --color-ink-soft: #2c2a36;
+  --color-muted: #5c5866;
+  --color-surface: #f8f7f4;
+  --color-surface-alt: #efece6;
+  --color-card: #ffffff;
+  --color-line: #e2ded6;
+
+  --color-brand: #3b2468;
+  --color-brand-dark: #2a1a4b;
+  --color-brand-soft: #ece7f4;
+  --color-accent: #1d6bb8;
+  --color-accent-bright: #3d9be9;
+  --color-accent-soft: #e3effa;
+
+  --color-status-current: #1d6bb8;
+  --color-status-completed: #2d7356;
+  --color-status-upcoming: #9a5b12;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* fluid type scale */
+  --text-display: clamp(2.5rem, 1.55rem + 4vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --shadow-soft: 0 1px 2px rgb(22 20 31 / 0.04), 0 8px 24px -8px rgb(22 20 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(22 20 31 / 0.05), 0 18px 40px -12px rgb(22 20 31 / 0.22);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: white;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.18em] text-accent uppercase;
+  }
+}
+
+/* Section reveal: only hidden when JS is running, and never for reduced-motion users. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Leaflet: keep popups on brand */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-surface-alt);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--shadow-lift);
+}
+.leaflet-popup-content {
+  margin: 12px;
+  min-width: 220px;
+}
+.klytos-pin {
+  background: none;
+  border: 0;
+}

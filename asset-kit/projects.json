@@ -1,0 +1,225 @@
+{
+  "_readme": "Single source of truth for the Klytos website. Extracted from the three supplied brochures (Dec 2026). Fields marked 'confirm' need owner verification before launch.",
+  "company": {
+    "name": "Klytos Constructions",
+    "formerName": "Klytos Projects (name used on the Park View Residency brochure)",
+    "tagline": "Engineering Your Dream Home",
+    "about": "KLYTOS CONSTRUCTIONS is established by a group of passionate engineers to realise the customers' dreams of affordable and luxurious living. We are committed to maintaining high standards of Quality & Safety in building dream homes for our esteemed customers. We build your dreams on our core values of commitment, trust and reliability. We believe our success is not building a beautiful place to be, but seeing a delightful home owner.",
+    "values": ["Commitment", "Trust", "Reliability"],
+    "office": "Haripuri Colony, Nakshatra Hospital Lane, Alkapuri, RK Puram, Kothapet, Hyderabad, Telangana 500035",
+    "phones": ["+91 89787 97750", "+91 93460 56268", "+91 91000 49476"],
+    "whatsapp": "+91 89787 97750 (confirm which number takes WhatsApp)",
+    "email": "confirm",
+    "instagram": "https://www.instagram.com/klytos.constructions/",
+    "approvals": "GHMC approved projects",
+    "architects": "SAAC - Flat No. 102, Susthira Lok, Opp. Mahalaxmi Theatre, Hyderabad"
+  },
+  "projects": [
+    {
+      "slug": "urban-edge-alkapuri",
+      "name": "Urban Edge",
+      "location": "Alkapuri",
+      "displayName": "Urban Edge, Alkapuri",
+      "status": "current",
+      "tagline": "Elegance Redefined",
+      "headline": "4 BHK independent luxury apartments @ Alkapuri Colony, Kothapet",
+      "configuration": { "bhk": "4 BHK", "floors": "Stilt + 5 floors", "totalFlats": 5, "flatsPerFloor": 1 },
+      "areaStatement": [
+        { "label": "Unit", "value": "4 BHK" },
+        { "label": "Built-up area", "value": "2,362 sft" },
+        { "label": "Super built-up area", "value": "2,952 sft" },
+        { "label": "UDS per unit", "value": "89 sq. yds" }
+      ],
+      "address": "Alkapuri Colony, RK Puram, Kothapet, Hyderabad 500035",
+      "coordinates": { "lat": 17.3652, "lng": 78.5528, "approximate": true, "note": "APPROXIMATE - open the brochure QR link and copy the exact pin" },
+      "mapLink": "https://qr-codes.io/YsQPLb",
+      "amenities": "orchidUrbanEdgeAmenities",
+      "specifications": "orchidUrbanEdgeSpecs",
+      "locationHighlights": "kothapetHighlights",
+      "images": {
+        "hero": "/projects/urban-edge-alkapuri/elevation.jpg",
+        "gallery": ["/projects/urban-edge-alkapuri/elevation.jpg", "/projects/urban-edge-alkapuri/interior.jpg"],
+        "floorPlans": ["/projects/urban-edge-alkapuri/floor-plans.jpg"],
+        "locationMap": "/projects/shared/location-map-orchid-urban-edge.jpg"
+      },
+      "brochure": "/brochures/orchid-urban-edge-brochure.pdf",
+      "possession": "confirm",
+      "constructionProgress": "confirm (e.g. 'Slab 3 of 5 complete - Nov 2026')",
+      "rera": "confirm whether TG-RERA registration applies; display number if it does"
+    },
+    {
+      "slug": "orchid-rk-puram",
+      "name": "Orchid",
+      "location": "RK Puram",
+      "displayName": "Orchid, RK Puram",
+      "status": "completed",
+      "tagline": "Where every detail speaks luxury",
+      "headline": "3 BHK independent luxury apartments @ RK Puram, Kothapet",
+      "configuration": { "bhk": "3 BHK", "floors": "Stilt + 4 floors", "totalFlats": 4, "flatsPerFloor": 1 },
+      "areaStatement": [
+        { "label": "Unit", "value": "3 BHK" },
+        { "label": "Built-up area", "value": "1,900 sft" },
+        { "label": "Super built-up area", "value": "2,340 sft" },
+        { "label": "UDS per unit", "value": "83.5 sq. yds" }
+      ],
+      "address": "Income Tax Colony, RK Puram, Kothapet, Hyderabad 500035",
+      "coordinates": { "lat": 17.3699272, "lng": 78.5523185, "approximate": false },
+      "mapLink": "https://www.google.com/maps/place/Orchid/@17.3699272,78.5523185,17z",
+      "amenities": "orchidUrbanEdgeAmenities",
+      "specifications": "orchidUrbanEdgeSpecs",
+      "locationHighlights": "kothapetHighlights",
+      "images": {
+        "hero": "/projects/orchid-rk-puram/elevation.jpg",
+        "gallery": ["/projects/orchid-rk-puram/elevation.jpg"],
+        "floorPlans": ["/projects/orchid-rk-puram/floor-plans.jpg"],
+        "locationMap": "/projects/shared/location-map-orchid-urban-edge.jpg"
+      },
+      "brochure": "/brochures/orchid-urban-edge-brochure.pdf",
+      "completedYear": "confirm",
+      "realPhotos": "add photos of the finished building (brochure images are renders)"
+    },
+    {
+      "slug": "tulips-haripuri",
+      "name": "Tulips",
+      "location": "Haripuri",
+      "displayName": "Tulips, Haripuri",
+      "status": "completed",
+      "tagline": "Every home is Special",
+      "headline": "3 BHK spacious luxury flats @ Haripuri Colony, Alkapuri",
+      "configuration": { "bhk": "3 BHK", "floors": "Stilt + 5 floors (confirm)", "totalFlats": "confirm", "flatsPerFloor": 1 },
+      "areaStatement": [
+        { "label": "Unit", "value": "3 BHK" },
+        { "label": "Carpet area", "value": "2,100 sft" },
+        { "label": "Common area (20%)", "value": "420 sft" },
+        { "label": "Unit saleable area", "value": "2,520 sft" },
+        { "label": "UDS per unit", "value": "80 sq. yds" }
+      ],
+      "address": "Plot No. 37, Road No. 3, Haripuri Colony, beside Nakshatra Hospital Lane, Alkapuri, RK Puram, Hyderabad 500035",
+      "coordinates": { "lat": 17.3623453, "lng": 78.5533827, "approximate": false },
+      "mapLink": "https://www.google.com/maps?q=17.3623453,78.5533827",
+      "amenities": "tulipsAmenities",
+      "specifications": "tulipsSpecs",
+      "locationHighlights": "kothapetHighlightsShort",
+      "images": {
+        "hero": "/projects/tulips-haripuri/elevation.jpg",
+        "gallery": ["/projects/tulips-haripuri/elevation.jpg", "/projects/tulips-haripuri/interior-hero.jpg"],
+        "floorPlans": ["/projects/tulips-haripuri/floor-plans.jpg"],
+        "locationMap": "/projects/tulips-haripuri/location-map.jpg",
+        "logo": "/projects/tulips-haripuri/project-logo.jpg"
+      },
+      "brochure": "/brochures/tulips-brochure.pdf",
+      "completedYear": "confirm"
+    },
+    {
+      "slug": "parkview-hayathnagar",
+      "name": "Park View Residency",
+      "location": "Hayathnagar",
+      "displayName": "Park View Residency, Hayathnagar",
+      "status": "completed",
+      "tagline": "So fresh, so different",
+      "headline": "2 & 3 BHK luxury apartments @ Midhani Colony, Hayathnagar",
+      "configuration": { "bhk": "2 & 3 BHK", "floors": "Stilt + 5 floors (confirm)", "totalFlats": "10 (confirm - 10 parking slots on plan)", "flatsPerFloor": 2 },
+      "areaStatement": [
+        { "label": "Flat 1", "value": "1,350 sft - North facing" },
+        { "label": "Flat 2", "value": "1,152 sft - East facing" }
+      ],
+      "address": "Plot No. 61 & 62, Road No. 2, Midhani Colony, Hayathnagar, Hyderabad",
+      "coordinates": { "lat": 17.3255, "lng": 78.605, "approximate": true, "note": "APPROXIMATE - open the brochure QR link and copy the exact pin" },
+      "mapLink": "https://goo.gl/maps/HVYH8cvqoZabSeFw8",
+      "amenities": [
+        "24-hour CCTV surveillance",
+        "Generator & transformer - HT 3-phase power supply",
+        "Rainwater harvesting pit",
+        "100% Vaastu",
+        "HMDA layout & GHMC approved project",
+        "No common walls & excellent ventilation"
+      ],
+      "specifications": "parkViewSpecs",
+      "locationHighlights": [
+        "200 m to Vijayawada National Highway",
+        "1 km to Hayathnagar bus station",
+        "5 min drive to Mahavir Harina Vanasthali National Park",
+        "10 min drive to LB Nagar"
+      ],
+      "images": {
+        "hero": "/projects/parkview-hayathnagar/elevation.jpg",
+        "gallery": ["/projects/parkview-hayathnagar/elevation.jpg", "/projects/parkview-hayathnagar/lifestyle.jpg"],
+        "floorPlans": ["/projects/parkview-hayathnagar/floor-plan-typical.jpg", "/projects/parkview-hayathnagar/floor-plan-parking.jpg"],
+        "locationMap": "/projects/parkview-hayathnagar/location-map.jpg",
+        "logo": "/projects/parkview-hayathnagar/project-logo.jpg"
+      },
+      "brochure": "/brochures/parkview-residency-brochure.pdf",
+      "completedYear": "confirm"
+    }
+  ],
+  "upcoming": [
+    { "slug": "upcoming-1", "name": "confirm", "location": "confirm", "status": "upcoming", "teaser": "Register interest to get first access to plans and pricing." }
+  ],
+  "lists": {
+    "orchidUrbanEdgeAmenities": [
+      "Strategic location", "Premium quality construction", "100% Vaastu", "Grand entry with large-size main door", "Excellent ventilation",
+      "One flat per floor", "CCTV", "Power backup generator", "Rainwater harvesting pit", "Car parking for each unit",
+      "Luxury flats", "Municipal water", "EV charging point provision", "3 min drive to Kothapet and Nagole Metro"
+    ],
+    "tulipsAmenities": [
+      "Strategic location", "Premium quality construction", "100% Vaastu", "Grand entry with 8 ft high main door", "Excellent ventilation",
+      "One flat per floor", "CCTV", "Power backup generator in common areas", "Rainwater harvesting pit", "Two car parkings for each unit",
+      "Luxury 3 BHK flats", "Municipal water", "EV charging point provision", "3 min drive to Kothapet and Nagole Metro"
+    ],
+    "kothapetHighlights": [
+      "Shilparamam, Nagole", "Nakshatra Hospitals", "Alkapuri Cross Roads", "Nagole Metro Station", "Victoria Metro Station",
+      "LB Nagar Cross Roads", "LB Nagar Metro Station", "Kamineni Hospitals / Medical Sciences", "Shri Ashtalakshmi Temple", "Saibaba Temple", "Sri Krishna Temple"
+    ],
+    "kothapetHighlightsShort": [
+      "Shilparamam, Nagole", "Kamineni Hospitals", "Nakshatra Hospitals", "Alkapuri Cross Roads", "Nagole Metro Station",
+      "Victoria Metro Station", "LB Nagar Cross Roads", "LB Nagar Metro Station", "Kamineni Academy of Medical Sciences & Research Centre"
+    ],
+    "orchidUrbanEdgeSpecs": [
+      { "title": "Structure", "text": "RCC framed structure with seismic-resistant design." },
+      { "title": "Super structure", "text": "Red clay brickwork with ISI-standard cement mortar." },
+      { "title": "Flooring", "text": "1600x800 vitrified flooring in living, dining and kitchen. Anti-skid tiles in toilets, utility and balconies. Granite flooring for staircase and corridors." },
+      { "title": "Doors", "text": "Large main door in Indian teak wood (BT) with 6\"x4\" frame and reputed hardware fittings. Internal doors 7'0\" high, teak wood frame with laminate flush door." },
+      { "title": "Windows", "text": "UPVC windows of reputed make with granite window sill." },
+      { "title": "Kitchen", "text": "Taps for borewell and drinking water. Open for modular kitchen." },
+      { "title": "Toilets", "text": "Non-slip ceramic floor tiles, full-height wall tiles to the ceiling, wall-mounted WB & EWC (Hindware or equivalent), single-lever hot & cold mixer (Jaquar / Hindware or equivalent)." },
+      { "title": "Plastering", "text": "Internal: double-coat cement plaster with Birla putty or equivalent. External: double-coat plaster with waterproof putty or NCL texture as per elevation." },
+      { "title": "Painting", "text": "Interior: primer + two coats Asian (or equivalent) emulsion; OBD for common areas. Exterior: Asian exterior paints or equivalent." },
+      { "title": "Electrical", "text": "Concealed copper wiring, modular switches, 3-phase supply for each flat." },
+      { "title": "Lift", "text": "Elevator of reputed make." },
+      { "title": "Generator", "text": "Backup for borewell, lift, common areas and flats (lights & fans)." },
+      { "title": "Amenities", "text": "Generator, lift, transformer with three-phase meter, municipal water & sewerage, car parking." }
+    ],
+    "tulipsSpecs": [
+      { "title": "Structure", "text": "RCC framed structure with seismic-resistant design." },
+      { "title": "Super structure", "text": "Red clay brickwork with ISI-standard cement mortar." },
+      { "title": "Flooring", "text": "800x800 vitrified flooring in living, dining, bedrooms and kitchen. Anti-skid tiles in toilets, utility and balconies. Granite flooring for staircase and corridors." },
+      { "title": "Doors", "text": "Main door 8'0\" high x 4'0\" wide, Indian teak wood (BT) 6\"x4\" frame with veneered shutter. Internal doors 7'0\" high, teak wood frame with laminate flush door." },
+      { "title": "Windows", "text": "UPVC windows of reputed make with granite / tile cladding." },
+      { "title": "Kitchen", "text": "Taps for borewell and drinking water. Open for modular kitchen." },
+      { "title": "Toilets", "text": "Non-slip ceramic floor tiles, 7 ft wall cladding, WB & EWC (Hindware or equivalent), single-lever hot & cold mixer (Jaquar / Hindware or equivalent)." },
+      { "title": "Plastering", "text": "Internal: double-coat cement plaster with Birla putty or equivalent. External: double-coat plaster, putty or texture as per elevation." },
+      { "title": "Painting", "text": "Interior: primer + two coats Asian (or equivalent) emulsion; OBD for common areas. Exterior: Asian exterior paints or equivalent." },
+      { "title": "Electrical", "text": "Concealed copper wiring, modular switches, 3-phase supply for each flat, individual TV & internet points." },
+      { "title": "Lift", "text": "Johnson or reputed make." },
+      { "title": "Generator", "text": "Backup for borewell, lift, common areas and flats (lights & fans)." },
+      { "title": "Amenities", "text": "Generator, lift, transformer with three-phase meter, municipal water & sewerage, car parking." }
+    ],
+    "parkViewSpecs": [
+      { "title": "Structure", "text": "RCC framed structure." },
+      { "title": "Super structure", "text": "Red brick in cement mortar - 8\"/9\" outer walls, 4\"/5\" inner walls." },
+      { "title": "Plastering", "text": "External: double-coat cement plaster, smooth finish. Internal: cement plaster with 2 coats of luppam to zero levels." },
+      { "title": "Doors", "text": "Main: teak wood frame and door, melamine / polish, brass fittings. Internal: hardwood frame, flush door, SS fittings." },
+      { "title": "Windows", "text": "UPVC windows with plain / tinted float glass." },
+      { "title": "Painting", "text": "External: textured smooth finish + two coats exterior emulsion. Internal: 2 coats Birla wall-care putty, primer, two coats Asian premium emulsion." },
+      { "title": "Flooring", "text": "2x2 double-charged vitrified in living, dining, bedrooms; 2x2 vitrified kitchen; anti-skid ceramic in bathrooms; granite / marble staircase." },
+      { "title": "Toilets", "text": "White wash basin and EWC, wall mixer cum shower, geyser provision, Jaguar (or equivalent) CP fittings, Cera / Hindware sanitary." },
+      { "title": "Kitchen & utility", "text": "Granite platform with SS sink, GHMC municipal + borewell water, provision for RO, exhaust and chimney, washing-machine provision." },
+      { "title": "Tile dado", "text": "Kitchen 2 ft above platform; bathrooms to lintel height; utility 3 ft with anti-skid floor." },
+      { "title": "Electrical", "text": "Concealed copper wiring (Polycab or equivalent), AC points in all bedrooms, 3-phase supply with individual meter boards, Anchor Penta modular switches." },
+      { "title": "Telecom, TV & internet", "text": "Telephone point in living room, cable TV and internet provision in each apartment." },
+      { "title": "Generator backup", "text": "Lights and fans in living & bedrooms; lift, borewell and common areas." },
+      { "title": "Lift", "text": "6-passenger V3F lift with granite / marble cladding (Sun Lift or equivalent)." }
+    ]
+  },
+  "disclaimer": "Brochure images are conceptual presentations and not a legal offering. The promoters reserve the right to change plans, specifications and elevation. GST and registration charges as applicable are borne by the customer."
+}
