@@ -63,9 +63,6 @@
     font-optical-sizing: auto;
     letter-spacing: -0.015em;
   }
-  p {
-    @apply text-pretty;
-  }
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
@@ -90,7 +87,7 @@
     @apply py-20 md:py-28;
   }
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.18em] text-accent uppercase;
+    @apply text-accent text-xs font-semibold tracking-[0.18em] uppercase;
   }
 }
 

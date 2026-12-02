@@ -11,26 +11,27 @@ export default function Specifications({ items }: { items: Specification[] }) {
 
   useEffect(() => {
     if (!window.matchMedia('(min-width: 1024px)').matches) return
-    ref.current
-      ?.querySelectorAll('details')
-      .forEach((d, i) => {
-        if (i < 4) d.open = true
-      })
+    ref.current?.querySelectorAll('details').forEach((d, i) => {
+      if (i < 4) d.open = true
+    })
   }, [])
 
   if (!items.length) return null
   return (
     <div ref={ref} className="grid items-start gap-x-8 gap-y-3 md:grid-cols-2">
       {items.map((s) => (
-        <details key={s.title} className="group rounded-2xl border border-line bg-card [&[open]]:shadow-soft">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-ink [&::-webkit-details-marker]:hidden">
+        <details
+          key={s.title}
+          className="group border-line bg-card [&[open]]:shadow-soft rounded-2xl border"
+        >
+          <summary className="text-ink flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium [&::-webkit-details-marker]:hidden">
             {s.title}
             <ChevronDown
-              className="size-5 shrink-0 text-muted transition-transform group-[[open]]:rotate-180"
+              className="text-muted size-5 shrink-0 transition-transform group-[[open]]:rotate-180"
               aria-hidden="true"
             />
           </summary>
-          <p className="-mt-1 px-5 pb-5 leading-relaxed text-muted">{s.text}</p>
+          <p className="text-muted -mt-1 px-5 pb-5 leading-relaxed">{s.text}</p>
         </details>
       ))}
     </div>

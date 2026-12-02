@@ -6,9 +6,21 @@ import EnquirySection from '@/components/forms/EnquirySection'
 import { company, projectsByStatus, upcomingTeasers } from '@/data/projects'
 
 const PERKS = [
-  { icon: Bell, title: 'Hear first', text: 'We contact registered buyers before a launch is announced.' },
-  { icon: FileText, title: 'Early plans', text: 'See floor plans and specifications as soon as they are final.' },
-  { icon: KeyRound, title: 'First choice', text: 'Pick your floor and facing before the wider launch.' },
+  {
+    icon: Bell,
+    title: 'Hear first',
+    text: 'We contact registered buyers before a launch is announced.',
+  },
+  {
+    icon: FileText,
+    title: 'Early plans',
+    text: 'See floor plans and specifications as soon as they are final.',
+  },
+  {
+    icon: KeyRound,
+    title: 'First choice',
+    text: 'Pick your floor and facing before the wider launch.',
+  },
 ]
 
 export default function UpcomingPage() {
@@ -28,8 +40,12 @@ export default function UpcomingPage() {
           { label: 'Upcoming' },
         ]}
         eyebrow="Upcoming"
-        title={upcoming.length ? 'Coming soon from Klytos' : 'Our next building is on the drawing board'}
-        intro={teaser || 'Register your interest and we will share plans and pricing with you first.'}
+        title={
+          upcoming.length ? 'Coming soon from Klytos' : 'Our next building is on the drawing board'
+        }
+        intro={
+          teaser || 'Register your interest and we will share plans and pricing with you first.'
+        }
       />
       {upcoming.length > 0 ? (
         <section className="section" aria-label="Upcoming projects">
@@ -41,10 +57,10 @@ export default function UpcomingPage() {
         <section className="section" aria-label="Why register">
           <ul className="container-site grid gap-6 md:grid-cols-3">
             {PERKS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-2xl bg-card p-8 shadow-soft">
-                <Icon className="size-7 text-accent" aria-hidden="true" />
-                <h2 className="mt-5 text-h3">{title}</h2>
-                <p className="mt-2 text-muted">{text}</p>
+              <li key={title} className="bg-card shadow-soft rounded-2xl p-8">
+                <Icon className="text-accent size-7" aria-hidden="true" />
+                <h2 className="text-h3 mt-5">{title}</h2>
+                <p className="text-muted mt-2">{text}</p>
               </li>
             ))}
           </ul>

@@ -28,14 +28,18 @@ export default function PartnerPage() {
 
       <section className="section" aria-labelledby="why-title">
         <div className="container-site">
-          <SectionHeading id="why-title" eyebrow="Why Klytos" title="A builder you can hand your land to" />
+          <SectionHeading
+            id="why-title"
+            eyebrow="Why Klytos"
+            title="A builder you can hand your land to"
+          />
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {partnerReasons.map(({ title, text, icon: Icon }, i) => (
               <li key={title}>
-                <Reveal delay={i * 60} className="h-full rounded-2xl bg-card p-7 shadow-soft">
-                  <Icon className="size-7 text-accent" aria-hidden="true" />
-                  <h3 className="mt-5 text-h3">{title}</h3>
-                  <p className="mt-2 text-muted">{text}</p>
+                <Reveal delay={i * 60} className="bg-card shadow-soft h-full rounded-2xl p-7">
+                  <Icon className="text-accent size-7" aria-hidden="true" />
+                  <h3 className="text-h3 mt-5">{title}</h3>
+                  <p className="text-muted mt-2">{text}</p>
                 </Reveal>
               </li>
             ))}
@@ -45,15 +49,20 @@ export default function PartnerPage() {
 
       <section className="section bg-ink text-white" aria-labelledby="process-title">
         <div className="container-site">
-          <SectionHeading id="process-title" eyebrow="The process" title="Four clear steps" invert />
+          <SectionHeading
+            id="process-title"
+            eyebrow="The process"
+            title="Four clear steps"
+            invert
+          />
           <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {partnerSteps.map(({ title, text, icon: Icon }, i) => (
               <li key={title} className="relative rounded-2xl border border-white/10 p-7">
                 <span className="font-display text-5xl text-white/15" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <Icon className="mt-4 size-6 text-accent-bright" aria-hidden="true" />
-                <h3 className="mt-4 text-h3 text-white">
+                <Icon className="text-accent-bright mt-4 size-6" aria-hidden="true" />
+                <h3 className="text-h3 mt-4 text-white">
                   <span className="sr-only">Step {i + 1}: </span>
                   {title}
                 </h3>
@@ -74,11 +83,11 @@ export default function PartnerPage() {
           />
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {partnerCriteria.map(({ title, text, icon: Icon }) => (
-              <li key={title} className="flex gap-5 rounded-2xl border border-line bg-card p-7">
-                <Icon className="size-7 shrink-0 text-brand" aria-hidden="true" />
+              <li key={title} className="border-line bg-card flex gap-5 rounded-2xl border p-7">
+                <Icon className="text-brand size-7 shrink-0" aria-hidden="true" />
                 <div>
                   <h3 className="text-h3">{title}</h3>
-                  <p className="mt-2 text-muted">{text}</p>
+                  <p className="text-muted mt-2">{text}</p>
                 </div>
               </li>
             ))}

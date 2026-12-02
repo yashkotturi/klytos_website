@@ -34,9 +34,13 @@ export function TextField({
   const id = useId()
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-ink text-sm font-medium">
         {label}
-        {required ? <span aria-hidden="true"> *</span> : <span className="text-muted"> (optional)</span>}
+        {required ? (
+          <span aria-hidden="true"> *</span>
+        ) : (
+          <span className="text-muted"> (optional)</span>
+        )}
       </label>
       <input
         id={id}
@@ -52,7 +56,7 @@ export function TextField({
         className={control}
       />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
+        <p id={`${id}-hint`} className="text-muted mt-1 text-xs">
           {hint}
         </p>
       )}
@@ -72,7 +76,7 @@ export function TextArea({
   const id = useId()
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-ink text-sm font-medium">
         {label}
         {!required && <span className="text-muted"> (optional)</span>}
       </label>
@@ -99,10 +103,15 @@ export function SelectField({
   const id = useId()
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-ink text-sm font-medium">
         {label}
       </label>
-      <select id={id} name={name} defaultValue={defaultValue} className={`${control} appearance-auto`}>
+      <select
+        id={id}
+        name={name}
+        defaultValue={defaultValue}
+        className={`${control} appearance-auto`}
+      >
         {options.map((o) => (
           <option key={o}>{o}</option>
         ))}

@@ -26,7 +26,9 @@ export function ProjectMap({ project, className }: { project: Project; className
   if (MAP_PROVIDER === 'google' && GOOGLE_MAPS_EMBED_KEY) {
     const q = encodeURIComponent(`${pin.lat},${pin.lng}`)
     return (
-      <div className={`overflow-hidden rounded-2xl border border-line ${className ?? 'aspect-[16/9]'}`}>
+      <div
+        className={`border-line overflow-hidden rounded-2xl border ${className ?? 'aspect-[16/9]'}`}
+      >
         <iframe
           title={`Map showing ${project.displayName}`}
           src={`https://www.google.com/maps/embed/v1/place?key=${GOOGLE_MAPS_EMBED_KEY}&q=${q}&zoom=16`}

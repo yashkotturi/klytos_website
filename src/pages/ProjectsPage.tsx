@@ -51,7 +51,11 @@ export default function ProjectsPage() {
   const items = filter === 'all' ? projects : projectsByStatus(filter)
   const options: { value: Filter; label: string; count: number }[] = [
     { value: 'all', label: 'All', count: projects.length },
-    ...PROJECT_STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s], count: projectsByStatus(s).length })),
+    ...PROJECT_STATUSES.map((s) => ({
+      value: s,
+      label: STATUS_LABEL[s],
+      count: projectsByStatus(s).length,
+    })),
   ]
   const path = params.status ? `/projects/${params.status}` : '/projects'
   const heading = filter === 'all' ? 'Our projects' : `${STATUS_LABEL[filter]} projects`
@@ -81,18 +85,36 @@ export default function ProjectsPage() {
       />
       <section className="section pt-12 md:pt-16" aria-label="Project list">
         <div className="container-site">
-          <Tabs idBase="projects" label="Filter projects by status" options={options} value={filter} onChange={setFilter} />
-          <div id="projects-panel" role="tabpanel" aria-labelledby={`projects-tab-${filter}`} className="mt-10">
+          <Tabs
+            idBase="projects"
+            label="Filter projects by status"
+            options={options}
+            value={filter}
+            onChange={setFilter}
+          />
+          <div
+            id="projects-panel"
+            role="tabpanel"
+            aria-labelledby={`projects-tab-${filter}`}
+            className="mt-10"
+          >
             <ProjectGrid
               items={items}
-              showUpcomingTeaser={(filter === 'all' || filter === 'upcoming') && projectsByStatus('upcoming').length === 0}
+              showUpcomingTeaser={
+                (filter === 'all' || filter === 'upcoming') &&
+                projectsByStatus('upcoming').length === 0
+              }
             />
           </div>
         </div>
       </section>
       <section className="section bg-surface-alt" aria-labelledby="projects-map-title">
         <div className="container-site">
-          <SectionHeading id="projects-map-title" eyebrow="Map" title="All our projects at a glance" />
+          <SectionHeading
+            id="projects-map-title"
+            eyebrow="Map"
+            title="All our projects at a glance"
+          />
           <div className="mt-10">
             <PortfolioMap className="aspect-[4/5] sm:aspect-[16/9]" />
           </div>

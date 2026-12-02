@@ -31,9 +31,7 @@ export default function Seo({
   noindex = false,
   preloadImage,
 }: SeoProps) {
-  const fullTitle = title
-    ? `${title} | ${company.name}`
-    : `${company.name} | ${company.tagline}`
+  const fullTitle = title ? `${title} | ${company.name}` : `${company.name} | ${company.tagline}`
   const canonical = `${SITE_URL}${path === '/' ? '' : path}` || SITE_URL
   const ogSource = image ?? featuredProject?.images.hero
   const ogImage = ogSource ? `${SITE_URL}${variantUrl(ogSource, 1200)}` : undefined

@@ -24,16 +24,16 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-surface lg:hidden"
+      className="bg-surface fixed inset-0 z-50 flex flex-col overflow-y-auto lg:hidden"
     >
       <div className="container-site flex h-18 shrink-0 items-center justify-between">
-        <Link to="/" onClick={onClose} aria-label={`${company.name} home`}>
+        <Link to="/" onClick={onClose}>
           <Logo />
         </Link>
         <button
           type="button"
           onClick={onClose}
-          className="-mr-2 grid size-11 place-items-center rounded-full hover:bg-ink/5"
+          className="hover:bg-ink/5 -mr-2 grid size-11 place-items-center rounded-full"
           aria-label="Close menu"
           autoFocus
         >
@@ -42,13 +42,13 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
       </div>
 
       <nav aria-label="Mobile" className="container-site flex-1 pt-4 pb-10">
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="divide-line border-line divide-y border-y">
           {NAV_LINKS.map((link) =>
             'mega' in link ? (
               <li key={link.to}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between py-4 font-display text-2xl"
+                  className="font-display flex w-full items-center justify-between py-4 text-2xl"
                   aria-expanded={projectsOpen}
                   aria-controls="mobile-projects"
                   onClick={() => setProjectsOpen((v) => !v)}
@@ -85,7 +85,7 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
                               <Link
                                 to="/projects/upcoming"
                                 onClick={onClose}
-                                className="block py-2 text-muted"
+                                className="text-muted block py-2"
                               >
                                 Register interest in upcoming projects
                               </Link>
@@ -98,7 +98,7 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
                   <Link
                     to="/projects"
                     onClick={onClose}
-                    className="mt-4 inline-block font-medium text-brand"
+                    className="text-brand mt-4 inline-block font-medium"
                   >
                     View all projects
                   </Link>
@@ -111,7 +111,7 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
                   end
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `block py-4 font-display text-2xl ${isActive ? 'text-brand' : ''}`
+                    `font-display block py-4 text-2xl ${isActive ? 'text-brand' : ''}`
                   }
                 >
                   {link.label}

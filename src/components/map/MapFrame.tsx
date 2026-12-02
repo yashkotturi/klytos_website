@@ -39,7 +39,7 @@ export default function MapFrame({
   }, [])
 
   const placeholder = (
-    <div className="grid size-full place-items-center text-sm text-muted">
+    <div className="text-muted grid size-full place-items-center text-sm">
       <span className="flex items-center gap-2">
         <MapPinned className="size-5" aria-hidden="true" /> Loading map…
       </span>
@@ -51,7 +51,7 @@ export default function MapFrame({
       ref={ref}
       role="region"
       aria-label={label}
-      className={`relative isolate overflow-hidden rounded-2xl border border-line bg-surface-alt ${className}`}
+      className={`border-line bg-surface-alt relative isolate overflow-hidden rounded-2xl border ${className}`}
     >
       {visible ? (
         <Suspense fallback={placeholder}>

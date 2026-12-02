@@ -18,7 +18,7 @@ export default function Logo({ invert = false }: { invert?: boolean }) {
     <span className={`flex items-center gap-2.5 ${invert ? 'text-white' : 'text-ink'}`}>
       <LogoMark />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-semibold tracking-[0.06em]">KLYTOS</span>
+        <span className="font-display text-[1.35rem] font-semibold tracking-[0.06em]">KLYTOS</span>{' '}
         <span className="mt-1 text-[0.6rem] font-medium tracking-[0.32em] opacity-80">
           CONSTRUCTIONS
         </span>

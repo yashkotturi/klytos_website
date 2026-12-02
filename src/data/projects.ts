@@ -249,8 +249,7 @@ export function getAdjacentProjects(project: Project) {
   return { prev: projects[(i - 1 + n) % n], next: projects[(i + 1) % n] }
 }
 
-export const featuredProject: Project | undefined =
-  projectsByStatus('current')[0] ?? projects[0]
+export const featuredProject: Project | undefined = projectsByStatus('current')[0] ?? projects[0]
 
 /** First area row that best represents the unit size (super built-up, saleable, built-up…). */
 export function primaryArea(p: Project): AreaRow | undefined {
@@ -268,7 +267,10 @@ export function primaryArea(p: Project): AreaRow | undefined {
   const fmt = (n: number) => n.toLocaleString('en-IN')
   const min = Math.min(...sizes)
   const max = Math.max(...sizes)
-  return { label: 'Unit area', value: min === max ? `${fmt(min)} sft` : `${fmt(min)}–${fmt(max)} sft` }
+  return {
+    label: 'Unit area',
+    value: min === max ? `${fmt(min)} sft` : `${fmt(min)}–${fmt(max)} sft`,
+  }
 }
 
 export function directionsUrl(p: Pick<Project, 'coordinates' | 'mapLink'>): string | undefined {
@@ -307,7 +309,11 @@ export const company: Company = {
   architects: architectsRaw
     ? {
         name: architectsRaw.split(/\s+-\s+/)[0] ?? architectsRaw,
-        address: architectsRaw.split(/\s+-\s+/).slice(1).join(' - ') || undefined,
+        address:
+          architectsRaw
+            .split(/\s+-\s+/)
+            .slice(1)
+            .join(' - ') || undefined,
       }
     : undefined,
 }

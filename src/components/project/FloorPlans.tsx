@@ -15,9 +15,15 @@ export default function FloorPlans({ project: p }: { project: Project }) {
   const [open, setOpen] = useState(-1)
   if (!plans.length && !p.areaStatement.length) return null
 
-  const index = Math.max(0, plans.findIndex((pl) => pl.src === active))
+  const index = Math.max(
+    0,
+    plans.findIndex((pl) => pl.src === active),
+  )
   const current = plans[index]
-  const slides = plans.map((pl) => ({ src: pl.src, alt: `${p.displayName}, ${pl.label.toLowerCase()}` }))
+  const slides = plans.map((pl) => ({
+    src: pl.src,
+    alt: `${p.displayName}, ${pl.label.toLowerCase()}`,
+  }))
 
   return (
     <div className="grid gap-10 lg:grid-cols-12">
@@ -37,7 +43,7 @@ export default function FloorPlans({ project: p }: { project: Project }) {
             <button
               type="button"
               onClick={() => setOpen(index)}
-              className="group relative block w-full overflow-hidden rounded-2xl border border-line bg-white p-3 sm:p-6"
+              className="group border-line relative block w-full overflow-hidden rounded-2xl border bg-white p-3 sm:p-6"
               aria-label={`Enlarge ${current.label.toLowerCase()}`}
             >
               <Img
@@ -48,7 +54,7 @@ export default function FloorPlans({ project: p }: { project: Project }) {
                 className="block"
                 imgClassName="mx-auto max-h-[70vh] w-full object-contain"
               />
-              <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs text-white opacity-90 transition-opacity group-hover:opacity-100">
+              <span className="bg-ink/80 absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-white opacity-90 transition-opacity group-hover:opacity-100">
                 <Maximize2 className="size-3.5" aria-hidden="true" /> Click to zoom
               </span>
             </button>
@@ -58,17 +64,17 @@ export default function FloorPlans({ project: p }: { project: Project }) {
 
       {p.areaStatement.length > 0 && (
         <div className={current ? 'lg:col-span-4' : 'lg:col-span-6'}>
-          <div className="rounded-2xl bg-card p-6 shadow-soft lg:sticky lg:top-24">
+          <div className="bg-card shadow-soft rounded-2xl p-6 lg:sticky lg:top-24">
             <h3 className="text-h3">Area statement</h3>
             <table className="mt-4 w-full text-left text-sm">
               <caption className="sr-only">Area statement for {p.displayName}</caption>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-line divide-y">
                 {p.areaStatement.map((row) => (
                   <tr key={row.label}>
-                    <th scope="row" className="py-3 pr-4 font-normal text-muted">
+                    <th scope="row" className="text-muted py-3 pr-4 font-normal">
                       {row.label}
                     </th>
-                    <td className="py-3 text-right font-medium text-ink">{row.value}</td>
+                    <td className="text-ink py-3 text-right font-medium">{row.value}</td>
                   </tr>
                 ))}
               </tbody>

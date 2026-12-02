@@ -52,7 +52,8 @@ export default function LeadForm({
     if (projectName && kind !== 'enquiry') fields.Project = projectName
     fields.Page = window.location.pathname
     setStatus({ state: 'sending' })
-    const subject = fields.Project && kind === 'enquiry' ? `${SUBJECTS[kind]}: ${fields.Project}` : SUBJECTS[kind]
+    const subject =
+      fields.Project && kind === 'enquiry' ? `${SUBJECTS[kind]}: ${fields.Project}` : SUBJECTS[kind]
     const result = await submitLead(subject, fields)
     if (result.ok) {
       setStatus({ state: 'sent', via: result.via })
@@ -103,7 +104,12 @@ export default function LeadForm({
 
         {kind === 'partner' && (
           <>
-            <TextField label="Plot location" name="Plot location" required placeholder="Colony, area" />
+            <TextField
+              label="Plot location"
+              name="Plot location"
+              required
+              placeholder="Colony, area"
+            />
             <TextField label="Plot size" name="Plot size" required placeholder="e.g. 400 sq. yds" />
           </>
         )}
@@ -130,18 +136,31 @@ export default function LeadForm({
         />
 
         {/* Honeypot for bots; hidden from people and assistive tech */}
-        <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
+        <input
+          type="checkbox"
+          name="botcheck"
+          className="hidden"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
 
         <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted">
+          <p className="text-muted text-xs">
             We only use these details to reply to you. See our{' '}
             <Link to="/privacy-policy" className="underline underline-offset-2">
               privacy policy
             </Link>
             .
           </p>
-          <Button type="submit" size="lg" disabled={status.state === 'sending'}>
-            {status.state === 'sending' && <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />}
+          <Button
+            type="submit"
+            size="lg"
+            disabled={status.state === 'sending'}
+            className="h-auto min-h-12 py-3 text-center whitespace-normal"
+          >
+            {status.state === 'sending' && (
+              <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+            )}
             {submitLabel ?? (kind === 'interest' ? 'Register interest' : 'Send enquiry')}
           </Button>
         </div>
@@ -149,7 +168,7 @@ export default function LeadForm({
 
       <div aria-live="polite" className="mt-4 min-h-6 text-sm">
         {status.state === 'sent' && (
-          <p className="flex items-start gap-2 rounded-xl bg-[#e4f1ea] p-4 text-status-completed">
+          <p className="text-status-completed flex items-start gap-2 rounded-xl bg-[#e4f1ea] p-4">
             <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             {status.via === 'email'
               ? 'Thank you. We have your details and will call you back shortly.'
@@ -165,7 +184,7 @@ export default function LeadForm({
       </div>
 
       {company.whatsapp && (
-        <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-line pt-5 text-sm text-muted">
+        <div className="border-line text-muted mt-2 flex flex-wrap items-center gap-3 border-t pt-5 text-sm">
           Prefer to chat?
           <ButtonAnchor
             variant="secondary"

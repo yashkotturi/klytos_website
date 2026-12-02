@@ -13,15 +13,15 @@ export default function QuickFacts({ project: p }: { project: Project }) {
   if (!facts.length) return null
 
   return (
-    <section aria-label="Quick facts" className="border-b border-line bg-card">
+    <section aria-label="Quick facts" className="border-line bg-card border-b">
       <dl className="container-site grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:grid-cols-3 lg:flex lg:justify-between">
         {facts.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="flex items-start gap-3">
-            <Icon className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
-            <div>
-              <dt className="text-xs tracking-wide text-muted uppercase">{label}</dt>
-              <dd className="mt-1 font-display text-lg text-ink">{value}</dd>
-            </div>
+          <div key={label}>
+            <dt className="text-muted flex items-center gap-2 text-xs tracking-wide uppercase">
+              <Icon className="text-accent size-4 shrink-0" aria-hidden="true" />
+              {label}
+            </dt>
+            <dd className="font-display text-ink mt-1 text-lg">{value}</dd>
           </div>
         ))}
       </dl>

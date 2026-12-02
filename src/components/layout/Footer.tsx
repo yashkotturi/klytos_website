@@ -29,14 +29,14 @@ export default function Footer() {
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-4">
           <Logo invert />
-          <p className="mt-4 font-display text-lg text-white">{company.tagline}</p>
+          <p className="font-display mt-4 text-lg text-white">{company.tagline}</p>
           {company.approvals && <p className="mt-2 text-sm">{company.approvals}</p>}
           {company.instagram && (
             <a
               href={company.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm text-white hover:text-accent-bright"
+              className="hover:text-accent-bright mt-6 inline-flex items-center gap-2 text-sm text-white"
             >
               <InstagramIcon /> @klytos.constructions
               <span className="sr-only">(opens Instagram in a new tab)</span>

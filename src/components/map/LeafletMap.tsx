@@ -41,27 +41,7 @@ function WheelGuard() {
   return null
 }
 
-function FitBounds({ pins }: { pins: MapPin[] }) {
-  const map = useMap()
-  useEffect(() => {
-    if (pins.length < 2) return
-    map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), {
-      padding: [48, 48],
-      maxZoom: 15,
-    })
-  }, [map, pins])
-  return null
-}
-
-export default function LeafletMap({
-  pins,
-  zoom = 15,
-
-}: {
-  pins: MapPin[]
-  zoom?: number
-
-}) {
+export default function LeafletMap({ pins, zoom = 15 }: { pins: MapPin[]; zoom?: number }) {
   const icons = useMemo(
     () =>
       Object.fromEntries(
@@ -72,19 +52,23 @@ export default function LeafletMap({
   const first = pins[0]
   if (!first) return null
 
-  return (
-    <MapContainer
-      center={[first.lat, first.lng]}
-      zoom={zoom}
-      scrollWheelZoom={false}
-      keyboard
-      className="size-full"
-      attributionControl
+  // Several pins: open directly at the fitted bounds (no zoom-then-refit, no wasted tile loads).
+  const view =
+    pins.length > 1
+      ? {
+          bounds: L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])),
+          boundsOptions: { padding: [48, 48] as [number, number], maxZoom: 15 },
+        }
+      : { center: [first.lat, first.lng] as [number, number], zoom }
 
-    >
-      <TileLayer url={MAP_TILES.url} attribution={MAP_TILES.attribution} maxZoom={MAP_TILES.maxZoom} />
+  return (
+    <MapContainer {...view} scrollWheelZoom={false} keyboard className="size-full">
+      <TileLayer
+        url={MAP_TILES.url}
+        attribution={MAP_TILES.attribution}
+        maxZoom={MAP_TILES.maxZoom}
+      />
       <WheelGuard />
-      <FitBounds pins={pins} />
       {pins.map((pin) => (
         <Marker
           key={pin.id}
@@ -106,11 +90,14 @@ export default function LeafletMap({
                 />
               )}
               <div className="min-w-0 text-sm">
-                <p className="!m-0 font-display text-base font-semibold text-ink">{pin.title}</p>
-                {pin.subtitle && <p className="!m-0 mt-0.5 text-muted">{pin.subtitle}</p>}
+                <p className="font-display text-ink !m-0 text-base font-semibold">{pin.title}</p>
+                {pin.subtitle && <p className="text-muted !m-0 mt-0.5">{pin.subtitle}</p>}
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
                   {pin.href && (
-                    <Link to={pin.href} className="font-medium !text-brand underline-offset-2 hover:underline">
+                    <Link
+                      to={pin.href}
+                      className="!text-brand font-medium underline-offset-2 hover:underline"
+                    >
                       View project
                     </Link>
                   )}
@@ -119,7 +106,7 @@ export default function LeafletMap({
                       href={pin.directions}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium !text-accent underline-offset-2 hover:underline"
+                      className="!text-accent font-medium underline-offset-2 hover:underline"
                     >
                       Directions
                     </a>

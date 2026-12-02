@@ -14,7 +14,7 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
-      className="absolute inset-x-0 top-full border-t border-line bg-card shadow-lift"
+      className="border-line bg-card shadow-lift absolute inset-x-0 top-full border-t"
     >
       <div className="container-site grid grid-cols-3 gap-10 py-10">
         {PROJECT_STATUSES.map((status) => {
@@ -28,9 +28,9 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
                     <Link
                       to={p.path}
                       onClick={onNavigate}
-                      className="group flex items-center gap-3 rounded-xl p-2 -mx-2 transition-colors hover:bg-surface"
+                      className="group hover:bg-surface -mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors"
                     >
-                      <span className="block size-14 shrink-0 overflow-hidden rounded-lg bg-surface-alt">
+                      <span className="bg-surface-alt block size-14 shrink-0 overflow-hidden rounded-lg">
                         {p.images.hero && (
                           <Img
                             src={p.images.hero}
@@ -43,7 +43,7 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block font-medium text-ink group-hover:text-brand">
+                        <span className="text-ink group-hover:text-brand block font-medium">
                           {p.name}, {p.location}
                         </span>
                         <StatusChip status={p.status} className="mt-1" />
@@ -56,10 +56,10 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
                     <Link
                       to="/projects/upcoming"
                       onClick={onNavigate}
-                      className="block rounded-xl border border-dashed border-line p-4 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
+                      className="border-line text-muted hover:border-brand hover:text-ink block rounded-xl border border-dashed p-4 text-sm transition-colors"
                     >
                       {upcomingTeasers[0]?.teaser || 'New projects are on the way.'}
-                      <span className="mt-2 flex items-center gap-1 font-medium text-brand">
+                      <span className="text-brand mt-2 flex items-center gap-1 font-medium">
                         Register interest <ArrowRight className="size-4" aria-hidden="true" />
                       </span>
                     </Link>
@@ -70,12 +70,12 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
           )
         })}
       </div>
-      <div className="border-t border-line bg-surface">
+      <div className="border-line bg-surface border-t">
         <div className="container-site py-4">
           <Link
             to="/projects"
             onClick={onNavigate}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="text-brand inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
           >
             View all projects <ArrowRight className="size-4" aria-hidden="true" />
           </Link>

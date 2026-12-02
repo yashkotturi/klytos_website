@@ -10,7 +10,8 @@ import { PHONE_PATTERN, submitLead } from '@/lib/forms'
 /** Inline PDFs are unreliable on phones and iOS/iPadOS, so only embed on capable desktops. */
 function canEmbedPdf(): boolean {
   const ua = navigator.userAgent
-  const isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
   const isAndroid = /Android/.test(ua)
   return !isIOS && !isAndroid && window.matchMedia('(min-width: 1024px)').matches
 }
@@ -61,12 +62,12 @@ export default function BrochureViewer({
   return (
     <div>
       {embed ? (
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-soft">
+        <div className="border-line bg-surface-alt shadow-soft aspect-[4/3] overflow-hidden rounded-2xl border">
           <iframe src={`${src}#view=FitH`} title={title} className="size-full" loading="lazy" />
         </div>
       ) : (
-        <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-soft sm:flex-row">
-          <div className="relative aspect-[4/3] bg-surface-alt sm:w-2/5">
+        <div className="border-line bg-card shadow-soft flex flex-col overflow-hidden rounded-2xl border sm:flex-row">
+          <div className="bg-surface-alt relative aspect-[4/3] sm:w-2/5">
             {cover && (
               <Img
                 src={cover}
@@ -76,23 +77,36 @@ export default function BrochureViewer({
                 imgClassName="size-full object-cover"
               />
             )}
-            <span className="absolute inset-0 grid place-items-center bg-ink/35">
+            <span className="bg-ink/35 absolute inset-0 grid place-items-center">
               <FileText className="size-12 text-white" aria-hidden="true" />
             </span>
           </div>
           <div className="flex flex-1 flex-col justify-center gap-4 p-6">
             <div>
               <p className="font-display text-h3">{title}</p>
-              <p className="mt-1 text-sm text-muted">PDF{size ? `, ${size}` : ''}</p>
+              <p className="text-muted mt-1 text-sm">PDF{size ? `, ${size}` : ''}</p>
             </div>
-            <ButtonAnchor variant="primary" href={src} target="_blank" rel="noopener" className="self-start">
+            <ButtonAnchor
+              variant="primary"
+              href={src}
+              target="_blank"
+              rel="noopener"
+              className="self-start"
+            >
               <FileText className="size-4" aria-hidden="true" /> Open brochure
             </ButtonAnchor>
           </div>
         </div>
       )}
       <div className="mt-5">{actions}</div>
-      {leadOpen && <LeadCaptureDialog src={src} fileName={fileName} title={title} onClose={() => setLeadOpen(false)} />}
+      {leadOpen && (
+        <LeadCaptureDialog
+          src={src}
+          fileName={fileName}
+          title={title}
+          onClose={() => setLeadOpen(false)}
+        />
+      )}
     </div>
   )
 }
@@ -137,7 +151,7 @@ function LeadCaptureDialog({
     <dialog
       ref={ref}
       onClose={onClose}
-      className="m-auto w-[min(92vw,28rem)] rounded-2xl p-0 shadow-lift backdrop:bg-ink/60"
+      className="shadow-lift backdrop:bg-ink/60 m-auto w-[min(92vw,28rem)] rounded-2xl p-0"
       aria-labelledby="lead-title"
     >
       <form onSubmit={onSubmit} className="space-y-4 p-6">
@@ -145,13 +159,27 @@ function LeadCaptureDialog({
           <h2 id="lead-title" className="text-h3">
             Get the brochure
           </h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1 hover:bg-ink/5">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="hover:bg-ink/5 rounded-full p-1"
+          >
             <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-        <p className="text-sm text-muted">Leave your name and number and the download starts right away.</p>
+        <p className="text-muted text-sm">
+          Leave your name and number and the download starts right away.
+        </p>
         <TextField label="Name" name="Name" required autoComplete="name" />
-        <TextField label="Phone" name="Phone" type="tel" required autoComplete="tel" pattern={PHONE_PATTERN} />
+        <TextField
+          label="Phone"
+          name="Phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          pattern={PHONE_PATTERN}
+        />
         <Button type="submit" size="lg" className="w-full" disabled={sending}>
           <Download className="size-4" aria-hidden="true" /> Download brochure
         </Button>

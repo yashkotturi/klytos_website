@@ -16,12 +16,12 @@ export default function PageHeader({
   children?: ReactNode
 }) {
   return (
-    <header className="border-b border-line bg-surface-alt pt-32 pb-14 md:pt-40 md:pb-20">
+    <header className="border-line bg-surface-alt border-b pt-32 pb-14 md:pt-40 md:pb-20">
       <div className="container-site">
         {crumbs && <Breadcrumbs items={crumbs} />}
         {eyebrow && <p className="eyebrow mt-6">{eyebrow}</p>}
-        <h1 className="mt-3 max-w-3xl text-h1">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lead text-muted">{intro}</p>}
+        <h1 className="text-h1 mt-3 max-w-3xl">{title}</h1>
+        {intro && <p className="text-lead text-muted mt-5 max-w-2xl">{intro}</p>}
         {children}
       </div>
     </header>

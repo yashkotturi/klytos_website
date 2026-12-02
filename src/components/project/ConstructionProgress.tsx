@@ -8,22 +8,22 @@ import type { Project } from '@/data/projects'
 export default function ConstructionProgress({ project: p }: { project: Project }) {
   if (p.status !== 'current' || !p.constructionProgress.length) return null
   return (
-    <ol className="relative space-y-10 border-l border-line pl-8">
+    <ol className="border-line relative space-y-10 border-l pl-8">
       {p.constructionProgress.map((u) => (
         <li key={`${u.date}-${u.title}`} className="relative">
           <span
-            className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full border-2 border-surface bg-accent"
+            className="border-surface bg-accent absolute top-1.5 -left-[2.4rem] size-3 rounded-full border-2"
             aria-hidden="true"
           />
-          <p className="text-sm font-medium text-accent">
+          <p className="text-accent text-sm font-medium">
             <time dateTime={u.date}>{u.date}</time>
           </p>
-          <h3 className="mt-1 text-h3">{u.title}</h3>
-          {u.text && <p className="mt-2 max-w-2xl text-muted">{u.text}</p>}
+          <h3 className="text-h3 mt-1">{u.title}</h3>
+          {u.text && <p className="text-muted mt-2 max-w-2xl">{u.text}</p>}
           {u.images.length > 0 && (
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {u.images.map((src) => (
-                <li key={src} className="aspect-[4/3] overflow-hidden rounded-xl bg-surface-alt">
+                <li key={src} className="bg-surface-alt aspect-[4/3] overflow-hidden rounded-xl">
                   <Img
                     src={src}
                     alt={`${p.displayName} construction progress, ${u.date}`}

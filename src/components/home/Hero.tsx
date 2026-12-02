@@ -10,7 +10,7 @@ export const HERO_SIZES = '100vw'
 export default function Hero() {
   const p = featuredProject
   return (
-    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
+    <section className="bg-ink relative isolate flex min-h-[100svh] items-end overflow-hidden text-white">
       {p?.images.hero && (
         <Img
           src={p.images.hero}
@@ -23,13 +23,13 @@ export default function Hero() {
         />
       )}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/20"
+        className="from-ink/90 via-ink/45 to-ink/20 absolute inset-0 -z-10 bg-gradient-to-t"
         aria-hidden="true"
       />
       <div className="container-site pt-32 pb-20 md:pb-28">
-        <p className="eyebrow !text-accent-bright">Klytos Constructions · Hyderabad</p>
-        <h1 className="mt-4 max-w-4xl text-display text-white">{hero.headline}</h1>
-        <p className="mt-6 max-w-2xl text-lead text-white/85">{hero.subline}</p>
+        <p className="eyebrow !text-white/85">Klytos Constructions · Hyderabad</p>
+        <h1 className="text-display mt-4 max-w-4xl text-white">{hero.headline}</h1>
+        <p className="text-lead mt-6 max-w-2xl text-white/85">{hero.subline}</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           {p && (
             <ButtonLink to={p.path} variant="light" size="lg">

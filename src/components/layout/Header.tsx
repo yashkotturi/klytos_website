@@ -87,7 +87,7 @@ export default function Header() {
       }`}
     >
       <div className="container-site flex h-18 items-center justify-between gap-4">
-        <Link to="/" aria-label={`${company.name} home`} className="shrink-0">
+        <Link to="/" className="shrink-0">
           <Logo invert={invert} />
         </Link>
 

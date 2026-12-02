@@ -100,8 +100,10 @@ async function main() {
     files[rel] = (await fs.stat(f)).size
   }
 
-  const sortKeys = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)))
-  const manifest = JSON.stringify({ images: sortKeys(images), files: sortKeys(files) }, null, 2) + '\n'
+  const sortKeys = (o) =>
+    Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)))
+  const manifest =
+    JSON.stringify({ images: sortKeys(images), files: sortKeys(files) }, null, 2) + '\n'
   let previous = ''
   try {
     previous = await fs.readFile(MANIFEST, 'utf8')

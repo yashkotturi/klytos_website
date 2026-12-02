@@ -23,9 +23,7 @@ export default function LightboxImpl({
       zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
       captions={{ descriptionTextAlign: 'center' }}
       carousel={{ finite: slides.length <= 1 }}
-      render={
-        slides.length <= 1 ? { buttonPrev: () => null, buttonNext: () => null } : undefined
-      }
+      render={slides.length <= 1 ? { buttonPrev: () => null, buttonNext: () => null } : undefined}
       styles={{ container: { backgroundColor: 'rgba(14, 12, 22, 0.94)' } }}
       controller={{ closeOnBackdropClick: true }}
     />

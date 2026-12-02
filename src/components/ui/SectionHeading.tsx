@@ -18,11 +18,11 @@ export default function SectionHeading({
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       {eyebrow && <p className={`eyebrow ${invert ? '!text-accent-bright' : ''}`}>{eyebrow}</p>}
-      <h2 id={id} className={`mt-3 text-h2 ${invert ? 'text-white' : 'text-ink'}`}>
+      <h2 id={id} className={`text-h2 mt-3 ${invert ? 'text-white' : 'text-ink'}`}>
         {title}
       </h2>
       {intro && (
-        <p className={`mt-4 text-lead ${invert ? 'text-white/75' : 'text-muted'}`}>{intro}</p>
+        <p className={`text-lead mt-4 ${invert ? 'text-white/75' : 'text-muted'}`}>{intro}</p>
       )}
     </div>
   )

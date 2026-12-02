@@ -122,7 +122,8 @@ export default function ProjectPage() {
 
   const { prev, next } = getAdjacentProjects(p)
   const heroInfo = p.images.hero ? getImageInfo(p.images.hero) : undefined
-  const description = [p.headline, p.tagline].filter(Boolean).join('. ') || `${p.displayName} by ${company.name}.`
+  const description =
+    [p.headline, p.tagline].filter(Boolean).join('. ') || `${p.displayName} by ${company.name}.`
 
   return (
     <>
@@ -147,11 +148,11 @@ export default function ProjectPage() {
         <div className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow">Overview</p>
-            <h2 id="overview-title" className="mt-3 text-h2">
+            <h2 id="overview-title" className="text-h2 mt-3">
               {p.headline ?? p.displayName}
             </h2>
           </div>
-          <div className="space-y-5 text-lead text-muted lg:col-span-6 lg:col-start-7">
+          <div className="text-lead text-muted space-y-5 lg:col-span-6 lg:col-start-7">
             {overviewSentences(p).map((s) => (
               <p key={s}>{s}</p>
             ))}
@@ -160,13 +161,18 @@ export default function ProjectPage() {
       </section>
 
       {p.amenities.length > 0 && (
-        <Section id="amenities" eyebrow="Amenities & features" title="Thoughtful in every detail" tone="alt">
+        <Section
+          id="amenities"
+          eyebrow="Amenities & features"
+          title="Thoughtful in every detail"
+          tone="alt"
+        >
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.amenities.map((a) => {
               const Icon = featureIcon(a)
               return (
-                <li key={a} className="flex items-center gap-4 rounded-2xl bg-card p-5 shadow-soft">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
+                <li key={a} className="bg-card shadow-soft flex items-center gap-4 rounded-2xl p-5">
+                  <span className="bg-brand-soft text-brand grid size-11 shrink-0 place-items-center rounded-full">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="text-ink">{a}</span>
@@ -189,7 +195,12 @@ export default function ProjectPage() {
       )}
 
       {p.specifications.length > 0 && (
-        <Section id="specifications" eyebrow="Specifications" title="What goes into your home" tone="alt">
+        <Section
+          id="specifications"
+          eyebrow="Specifications"
+          title="What goes into your home"
+          tone="alt"
+        >
           <Specifications items={p.specifications} />
         </Section>
       )}
@@ -213,7 +224,12 @@ export default function ProjectPage() {
       )}
 
       {p.status === 'current' && p.constructionProgress.length > 0 && (
-        <Section id="progress" eyebrow="Construction progress" title="How the build is going" tone="alt">
+        <Section
+          id="progress"
+          eyebrow="Construction progress"
+          title="How the build is going"
+          tone="alt"
+        >
           <ConstructionProgress project={p} />
         </Section>
       )}
@@ -226,19 +242,22 @@ export default function ProjectPage() {
         submitLabel={PRIMARY_CTA[p.status]}
       />
 
-      <footer className="border-t border-line bg-surface">
+      <footer className="border-line bg-surface border-t">
         <div className="container-site py-10">
-          <p className="max-w-4xl text-xs leading-relaxed text-muted">{disclaimer}</p>
+          <p className="text-muted max-w-4xl text-xs leading-relaxed">{disclaimer}</p>
           {(prev || next) && (
             <nav aria-label="More projects" className="mt-8 grid gap-4 sm:grid-cols-2">
               {prev && (
                 <Link
                   to={prev.path}
-                  className="group flex items-center gap-3 rounded-2xl border border-line bg-card p-5 hover:border-brand"
+                  className="group border-line bg-card hover:border-brand flex items-center gap-3 rounded-2xl border p-5"
                 >
-                  <ArrowLeft className="size-5 text-brand transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+                  <ArrowLeft
+                    className="text-brand size-5 transition-transform group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
                   <span>
-                    <span className="block text-xs text-muted uppercase">Previous project</span>
+                    <span className="text-muted block text-xs uppercase">Previous project</span>
                     <span className="font-display text-lg">{prev.displayName}</span>
                   </span>
                 </Link>
@@ -246,13 +265,16 @@ export default function ProjectPage() {
               {next && (
                 <Link
                   to={next.path}
-                  className="group flex items-center justify-end gap-3 rounded-2xl border border-line bg-card p-5 text-right hover:border-brand sm:col-start-2"
+                  className="group border-line bg-card hover:border-brand flex items-center justify-end gap-3 rounded-2xl border p-5 text-right sm:col-start-2"
                 >
                   <span>
-                    <span className="block text-xs text-muted uppercase">Next project</span>
+                    <span className="text-muted block text-xs uppercase">Next project</span>
                     <span className="font-display text-lg">{next.displayName}</span>
                   </span>
-                  <ArrowRight className="size-5 text-brand transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight
+                    className="text-brand size-5 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
               )}
             </nav>

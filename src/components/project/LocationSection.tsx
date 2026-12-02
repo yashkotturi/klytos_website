@@ -32,22 +32,22 @@ export default function LocationSection({ project: p }: { project: Project }) {
       <div className="space-y-8 lg:col-span-5">
         {p.address && (
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-muted uppercase">Address</h3>
-            <address className="mt-2 text-lg text-ink not-italic">{p.address}</address>
+            <h3 className="text-muted text-sm font-semibold tracking-wide uppercase">Address</h3>
+            <address className="text-ink mt-2 text-lg not-italic">{p.address}</address>
           </div>
         )}
         {p.locationHighlights.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-muted uppercase">Nearby</h3>
+            <h3 className="text-muted text-sm font-semibold tracking-wide uppercase">Nearby</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {p.locationHighlights.map((h) => {
                 const Icon = featureIcon(h)
                 return (
                   <li
                     key={h}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm text-ink-soft"
+                    className="border-line bg-card text-ink-soft inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
                   >
-                    <Icon className="size-3.5 text-accent" aria-hidden="true" /> {h}
+                    <Icon className="text-accent size-3.5" aria-hidden="true" /> {h}
                   </li>
                 )
               })}
@@ -56,13 +56,13 @@ export default function LocationSection({ project: p }: { project: Project }) {
         )}
         {mapImg && (
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-muted uppercase">
+            <h3 className="text-muted text-sm font-semibold tracking-wide uppercase">
               Location map
             </h3>
             <button
               type="button"
               onClick={() => setOpen(0)}
-              className="group relative mt-3 block w-full overflow-hidden rounded-2xl border border-line bg-white"
+              className="group border-line relative mt-3 block w-full overflow-hidden rounded-2xl border bg-white"
               aria-label="Enlarge location map"
             >
               <Img
@@ -72,7 +72,7 @@ export default function LocationSection({ project: p }: { project: Project }) {
                 className="block"
                 imgClassName="h-auto w-full object-contain"
               />
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs text-white">
+              <span className="bg-ink/80 absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-white">
                 <Maximize2 className="size-3.5" aria-hidden="true" /> Enlarge
               </span>
             </button>

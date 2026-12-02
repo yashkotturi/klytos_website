@@ -35,22 +35,26 @@ export default function ContactPage() {
           <div className="space-y-8 lg:col-span-5">
             {company.office && (
               <div className="flex gap-4">
-                <MapPin className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
+                <MapPin className="text-accent mt-1 size-5 shrink-0" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Office</h2>
-                  <address className="mt-2 text-lg text-ink not-italic">{company.office}</address>
+                  <h2 className="text-muted text-sm font-semibold tracking-wide uppercase">
+                    Office
+                  </h2>
+                  <address className="text-ink mt-2 text-lg not-italic">{company.office}</address>
                 </div>
               </div>
             )}
             {company.phones.length > 0 && (
               <div className="flex gap-4">
-                <Phone className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
+                <Phone className="text-accent mt-1 size-5 shrink-0" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Phone</h2>
+                  <h2 className="text-muted text-sm font-semibold tracking-wide uppercase">
+                    Phone
+                  </h2>
                   <ul className="mt-2 space-y-1">
                     {company.phones.map((p) => (
                       <li key={p}>
-                        <a href={telHref(p)} className="text-lg text-ink hover:text-brand">
+                        <a href={telHref(p)} className="text-ink hover:text-brand text-lg">
                           {p}
                         </a>
                       </li>
@@ -61,26 +65,36 @@ export default function ContactPage() {
             )}
             {company.email && (
               <div className="flex gap-4">
-                <Mail className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
+                <Mail className="text-accent mt-1 size-5 shrink-0" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Email</h2>
-                  <a href={`mailto:${company.email}`} className="mt-2 block text-lg text-ink hover:text-brand">
+                  <h2 className="text-muted text-sm font-semibold tracking-wide uppercase">
+                    Email
+                  </h2>
+                  <a
+                    href={`mailto:${company.email}`}
+                    className="text-ink hover:text-brand mt-2 block text-lg"
+                  >
                     {company.email}
                   </a>
                 </div>
               </div>
             )}
             <div className="flex gap-4">
-              <Clock className="mt-1 size-5 shrink-0 text-accent" aria-hidden="true" />
+              <Clock className="text-accent mt-1 size-5 shrink-0" aria-hidden="true" />
               <div>
-                <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">Site visits</h2>
-                <p className="mt-2 text-ink">By appointment. Call or WhatsApp us to fix a time.</p>
+                <h2 className="text-muted text-sm font-semibold tracking-wide uppercase">
+                  Site visits
+                </h2>
+                <p className="text-ink mt-2">By appointment. Call or WhatsApp us to fix a time.</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-3">
               {company.whatsapp && (
                 <ButtonAnchor
-                  href={whatsappHref(company.whatsapp, `Hi ${company.name}, I'd like to know more.`)}
+                  href={whatsappHref(
+                    company.whatsapp,
+                    `Hi ${company.name}, I'd like to know more.`,
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="!bg-[#1f8a4c] hover:!bg-[#18703d]"
@@ -89,12 +103,22 @@ export default function ContactPage() {
                 </ButtonAnchor>
               )}
               {directions && (
-                <ButtonAnchor href={directions} target="_blank" rel="noopener noreferrer" variant="secondary">
+                <ButtonAnchor
+                  href={directions}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                >
                   <Navigation className="size-4" aria-hidden="true" /> Directions
                 </ButtonAnchor>
               )}
               {company.instagram && (
-                <ButtonAnchor href={company.instagram} target="_blank" rel="noopener noreferrer" variant="secondary">
+                <ButtonAnchor
+                  href={company.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                >
                   <InstagramIcon className="size-4" /> Instagram
                 </ButtonAnchor>
               )}

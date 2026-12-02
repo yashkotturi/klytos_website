@@ -31,15 +31,18 @@ export function UpcomingTeaserCard() {
     <li className="flex">
       <Link
         to="/projects/upcoming"
-        className="group flex min-h-72 w-full flex-col justify-between rounded-2xl border border-dashed border-ink/20 bg-surface p-8 transition-colors hover:border-brand hover:bg-brand-soft"
+        className="group border-ink/20 bg-surface hover:border-brand hover:bg-brand-soft flex min-h-72 w-full flex-col justify-between rounded-2xl border border-dashed p-8 transition-colors"
       >
         <span className="eyebrow !text-status-upcoming">Upcoming</span>
         <span>
-          <span className="block font-display text-h3 text-ink">Something new is coming</span>
-          <span className="mt-2 block text-muted">{teaser}</span>
-          <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-brand">
+          <span className="font-display text-h3 text-ink block">Something new is coming</span>
+          <span className="text-muted mt-2 block">{teaser}</span>
+          <span className="text-brand mt-6 inline-flex items-center gap-1.5 font-medium">
             Register interest
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </span>
         </span>
       </Link>

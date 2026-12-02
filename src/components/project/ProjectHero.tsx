@@ -11,7 +11,7 @@ export const PROJECT_HERO_SIZES = '100vw'
 
 export default function ProjectHero({ project: p }: { project: Project }) {
   return (
-    <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink text-white md:min-h-[80vh]">
+    <section className="bg-ink relative isolate flex min-h-[88svh] items-end overflow-hidden text-white md:min-h-[80vh]">
       {p.images.hero && (
         <Img
           src={p.images.hero}
@@ -24,7 +24,7 @@ export default function ProjectHero({ project: p }: { project: Project }) {
         />
       )}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/25"
+        className="from-ink/90 via-ink/40 to-ink/25 absolute inset-0 -z-10 bg-gradient-to-t"
         aria-hidden="true"
       />
       <div className="container-site pt-32 pb-14 md:pb-20">
@@ -44,14 +44,14 @@ export default function ProjectHero({ project: p }: { project: Project }) {
                 src={p.images.logo}
                 alt={`${p.name} logo`}
                 sizes="180px"
-                className="mb-6 block w-40 overflow-hidden rounded-xl shadow-lift sm:w-44"
+                className="shadow-lift mb-6 block w-40 overflow-hidden rounded-xl sm:w-44"
                 imgClassName="w-full h-auto"
               />
             )}
             <StatusChip status={p.status} />
-            <h1 className="mt-4 text-display text-white">{p.name}</h1>
+            <h1 className="text-display mt-4 text-white">{p.name}</h1>
             {p.tagline && (
-              <p className="mt-3 font-display text-h3 text-white/90 italic">{p.tagline}</p>
+              <p className="font-display text-h3 mt-3 text-white/90 italic">{p.tagline}</p>
             )}
             {(p.address || p.location) && (
               <p className="mt-5 flex items-start gap-2 text-white/80">
@@ -60,7 +60,10 @@ export default function ProjectHero({ project: p }: { project: Project }) {
               </p>
             )}
           </div>
-          <a href="#enquire" className={`${buttonClass('light', 'lg')} self-start md:self-auto`}>
+          <a
+            href="#enquire"
+            className={`${buttonClass('light', 'lg')} h-auto min-h-12 self-start py-3 whitespace-normal md:self-auto`}
+          >
             {PRIMARY_CTA[p.status]} <ArrowRight className="size-4" aria-hidden="true" />
           </a>
         </div>

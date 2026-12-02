@@ -5,9 +5,7 @@ import { whatsappHref } from './text'
 export type LeadFields = Record<string, string>
 
 export type SubmitResult =
-  | { ok: true; via: 'email' }
-  | { ok: true; via: 'whatsapp' }
-  | { ok: false; message: string }
+  { ok: true; via: 'email' } | { ok: true; via: 'whatsapp' } | { ok: false; message: string }
 
 /** Turns form fields into a readable WhatsApp message. */
 export function leadToWhatsAppText(subject: string, fields: LeadFields): string {
@@ -24,7 +22,11 @@ export function leadToWhatsAppText(subject: string, fields: LeadFields): string 
 export async function submitLead(subject: string, fields: LeadFields): Promise<SubmitResult> {
   if (!WEB3FORMS_KEY) {
     if (!company.whatsapp) return { ok: false, message: 'No form backend is configured.' }
-    window.open(whatsappHref(company.whatsapp, leadToWhatsAppText(subject, fields)), '_blank', 'noopener')
+    window.open(
+      whatsappHref(company.whatsapp, leadToWhatsAppText(subject, fields)),
+      '_blank',
+      'noopener',
+    )
     return { ok: true, via: 'whatsapp' }
   }
   try {

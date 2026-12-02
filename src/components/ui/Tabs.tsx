@@ -30,11 +30,19 @@ export default function Tabs<T extends string>({
   function onKeyDown(e: KeyboardEvent, i: number) {
     const last = options.length - 1
     const next =
-      e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
-      : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
-      : e.key === 'Home' ? 0
-      : e.key === 'End' ? last
-      : -1
+      e.key === 'ArrowRight'
+        ? i === last
+          ? 0
+          : i + 1
+        : e.key === 'ArrowLeft'
+          ? i === 0
+            ? last
+            : i - 1
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? last
+              : -1
     if (next < 0) return
     e.preventDefault()
     const opt = options[next]
@@ -47,7 +55,7 @@ export default function Tabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className={`inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-card p-1 ${className}`}
+      className={`border-line bg-card inline-flex max-w-full gap-1 overflow-x-auto rounded-full border p-1 ${className}`}
     >
       {options.map((o, i) => {
         const selected = o.value === value
@@ -71,7 +79,9 @@ export default function Tabs<T extends string>({
           >
             {o.label}
             {o.count !== undefined && (
-              <span className={`ml-1.5 ${selected ? 'text-white/70' : 'text-muted'}`}>{o.count}</span>
+              <span className={`ml-1.5 ${selected ? 'text-white/70' : 'text-muted'}`}>
+                {o.count}
+              </span>
             )}
           </button>
         )

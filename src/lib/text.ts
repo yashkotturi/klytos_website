@@ -9,8 +9,15 @@ const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** "/projects/parkview-hayathnagar/floor-plan-typical.jpg" → "Typical floor plan" */
 export function floorPlanLabel(src: string, index: number, total: number): string {
-  const file = src.split('/').pop()?.replace(/\.\w+$/, '') ?? ''
-  const rest = file.replace(/^floor-plans?-?/, '').replace(/-/g, ' ').trim()
+  const file =
+    src
+      .split('/')
+      .pop()
+      ?.replace(/\.\w+$/, '') ?? ''
+  const rest = file
+    .replace(/^floor-plans?-?/, '')
+    .replace(/-/g, ' ')
+    .trim()
   if (rest) return `${titleCase(rest)} floor plan`
   return total > 1 ? `Floor plan ${index + 1}` : 'Floor plans'
 }

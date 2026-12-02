@@ -4,10 +4,9 @@
  */
 import { projects, projectsByStatus } from '@/data/projects'
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.klytosconstructions.com').replace(
-  /\/$/,
-  '',
-)
+export const SITE_URL = (
+  import.meta.env.VITE_SITE_URL || 'https://www.klytosconstructions.com'
+).replace(/\/$/, '')
 
 /* ---------------------------------------------------------------- maps */
 

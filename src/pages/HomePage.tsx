@@ -27,14 +27,14 @@ import { imageAlt, telHref } from '@/lib/text'
 
 function TrustStrip() {
   return (
-    <section id="trust" aria-label="Why Klytos" className="border-b border-line bg-card">
+    <section id="trust" aria-label="Why Klytos" className="border-line bg-card border-b">
       <ul className="container-site grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4">
         {trustPoints.map(({ label, icon: Icon }) => (
           <li key={label} className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
+            <span className="bg-brand-soft text-brand grid size-11 shrink-0 place-items-center rounded-full">
               <Icon className="size-5" aria-hidden="true" />
             </span>
-            <span className="text-sm font-medium text-ink md:text-[0.95rem]">{label}</span>
+            <span className="text-ink text-sm font-medium md:text-[0.95rem]">{label}</span>
           </li>
         ))}
       </ul>
@@ -58,7 +58,7 @@ function FeaturedProject() {
     <section className="section" aria-labelledby="featured-title">
       <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-surface-alt shadow-lift sm:aspect-[4/3] lg:aspect-[4/5]">
+          <div className="bg-surface-alt shadow-lift aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-[4/5]">
             {p.images.hero && (
               <Img
                 src={p.images.hero}
@@ -73,16 +73,16 @@ function FeaturedProject() {
         </Reveal>
         <Reveal delay={80}>
           <p className="eyebrow">Now building</p>
-          <h2 id="featured-title" className="mt-3 text-h1">
+          <h2 id="featured-title" className="text-h1 mt-3">
             {p.name}
             {p.location && <span className="text-muted">, {p.location}</span>}
           </h2>
-          {p.tagline && <p className="mt-3 font-display text-h3 text-brand italic">{p.tagline}</p>}
-          {p.headline && <p className="mt-5 text-lead text-muted">{p.headline}.</p>}
+          {p.tagline && <p className="font-display text-h3 text-brand mt-3 italic">{p.tagline}</p>}
+          {p.headline && <p className="text-lead text-muted mt-5">{p.headline}.</p>}
           {facts.length > 0 && (
-            <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+            <ul className="border-line bg-line mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border">
               {facts.map((f) => (
-                <li key={f} className="bg-card p-5 font-display text-lg text-ink">
+                <li key={f} className="bg-card font-display text-ink p-5 text-lg">
                   {f}
                 </li>
               ))}
@@ -125,8 +125,8 @@ function Philosophy() {
           {principles.map(({ title, text, icon: Icon }, i) => (
             <li key={title} className="bg-ink">
               <Reveal delay={i * 60} className="h-full p-8">
-                <Icon className="size-7 text-accent-bright" aria-hidden="true" />
-                <h3 className="mt-5 text-h3 text-white">{title}</h3>
+                <Icon className="text-accent-bright size-7" aria-hidden="true" />
+                <h3 className="text-h3 mt-5 text-white">{title}</h3>
                 <p className="mt-2 text-white/70">{text}</p>
               </Reveal>
             </li>
@@ -168,7 +168,10 @@ function Portfolio() {
           aria-labelledby={`portfolio-tab-${tab}`}
           className="mt-12"
         >
-          <ProjectGrid items={items} showUpcomingTeaser={tab === 'upcoming' && items.length === 0} />
+          <ProjectGrid
+            items={items}
+            showUpcomingTeaser={tab === 'upcoming' && items.length === 0}
+          />
         </div>
         <div className="mt-10 text-center">
           <ButtonLink to="/projects" variant="secondary">
@@ -211,15 +214,15 @@ function Numbers() {
   const visible = stats.filter((s) => s.value !== null)
   if (!visible.length) return null
   return (
-    <section aria-label="Klytos in numbers" className="border-y border-line bg-card">
+    <section aria-label="Klytos in numbers" className="border-line bg-card border-y">
       <ul className="container-site flex flex-wrap justify-center gap-x-20 gap-y-10 py-16">
         {visible.map((s) => (
           <li key={s.label} className="text-center">
-            <span className="block font-display text-[clamp(3rem,2rem+4vw,4.5rem)] leading-none text-brand">
+            <span className="font-display text-brand block text-[clamp(3rem,2rem+4vw,4.5rem)] leading-none">
               {s.value}
               {s.suffix}
             </span>
-            <span className="mt-3 block text-sm tracking-wide text-muted uppercase">{s.label}</span>
+            <span className="text-muted mt-3 block text-sm tracking-wide uppercase">{s.label}</span>
           </li>
         ))}
       </ul>
@@ -233,7 +236,11 @@ function InstagramStrip() {
     <section className="section pb-0 md:pb-0" aria-labelledby="insta-title">
       <div className="container-site">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading id="insta-title" eyebrow="On Instagram" title="From our sites, week by week" />
+          <SectionHeading
+            id="insta-title"
+            eyebrow="On Instagram"
+            title="From our sites, week by week"
+          />
           <ButtonAnchor
             href={company.instagram}
             target="_blank"
@@ -252,7 +259,7 @@ function InstagramStrip() {
                   href={company.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block aspect-square overflow-hidden rounded-xl bg-surface-alt"
+                  className="group bg-surface-alt block aspect-square overflow-hidden rounded-xl"
                   aria-label={`${t.alt} (opens Instagram)`}
                 >
                   <Img
@@ -277,16 +284,16 @@ function CtaBand() {
   return (
     <section className="section" aria-labelledby="cta-title">
       <div className="container-site">
-        <div className="relative overflow-hidden rounded-3xl bg-brand px-6 py-14 text-white sm:px-12 md:py-20">
+        <div className="bg-brand relative overflow-hidden rounded-3xl px-6 py-14 text-white sm:px-12 md:py-20">
           <div
             aria-hidden="true"
-            className="absolute -top-24 -right-24 size-80 rounded-full bg-accent-bright/25 blur-3xl"
+            className="bg-accent-bright/25 absolute -top-24 -right-24 size-80 rounded-full blur-3xl"
           />
           <div className="relative max-w-2xl">
             <h2 id="cta-title" className="text-h1 text-white">
               Let's find the floor that feels like home.
             </h2>
-            <p className="mt-4 text-lead text-white/80">
+            <p className="text-lead mt-4 text-white/80">
               Book a site visit, ask about pricing or just talk through what you need.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

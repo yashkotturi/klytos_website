@@ -37,15 +37,16 @@ export default function AboutPage() {
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow">Our story</p>
-            <h2 id="story-title" className="mt-3 text-h2">
+            <h2 id="story-title" className="text-h2 mt-3">
               Started by engineers, measured by happy homeowners
             </h2>
           </div>
-          <Reveal className="space-y-5 text-lead text-muted lg:col-span-7 lg:col-start-6">
+          <Reveal className="text-lead text-muted space-y-5 lg:col-span-7 lg:col-start-6">
             <p>{company.about}</p>
             <p>
-              That is why we keep our buildings small. Fewer homes per floor means more light, more privacy and
-              more attention from us on every detail, from the foundation to the final coat of paint.
+              That is why we keep our buildings small. Fewer homes per floor means more light, more
+              privacy and more attention from us on every detail, from the foundation to the final
+              coat of paint.
             </p>
           </Reveal>
         </div>
@@ -54,12 +55,17 @@ export default function AboutPage() {
       {values.length > 0 && (
         <section className="section bg-ink text-white" aria-labelledby="values-title">
           <div className="container-site">
-            <SectionHeading id="values-title" eyebrow="Core values" title="What we build on" invert />
+            <SectionHeading
+              id="values-title"
+              eyebrow="Core values"
+              title="What we build on"
+              invert
+            />
             <ul className="mt-12 grid gap-6 md:grid-cols-3">
               {values.map(({ title, text, icon: Icon }) => (
                 <li key={title} className="rounded-2xl border border-white/10 p-8">
-                  <Icon className="size-7 text-accent-bright" aria-hidden="true" />
-                  <h3 className="mt-5 text-h3 text-white">{title}</h3>
+                  <Icon className="text-accent-bright size-7" aria-hidden="true" />
+                  <h3 className="text-h3 mt-5 text-white">{title}</h3>
                   <p className="mt-2 text-white/70">{text}</p>
                 </li>
               ))}
@@ -71,27 +77,35 @@ export default function AboutPage() {
       {(company.approvals || company.architects) && (
         <section className="section" aria-labelledby="credentials-title">
           <div className="container-site">
-            <SectionHeading id="credentials-title" eyebrow="Credentials" title="Approved, designed and built properly" />
+            <SectionHeading
+              id="credentials-title"
+              eyebrow="Credentials"
+              title="Approved, designed and built properly"
+            />
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {company.approvals && (
-                <div className="flex gap-5 rounded-2xl bg-card p-8 shadow-soft">
-                  <BadgeCheck className="size-8 shrink-0 text-status-completed" aria-hidden="true" />
+                <div className="bg-card shadow-soft flex gap-5 rounded-2xl p-8">
+                  <BadgeCheck
+                    className="text-status-completed size-8 shrink-0"
+                    aria-hidden="true"
+                  />
                   <div>
                     <h3 className="text-h3">Approvals</h3>
-                    <p className="mt-2 text-muted">
-                      {company.approvals}. Plans are sanctioned before construction starts, so your home is
-                      ready for loans and registration.
+                    <p className="text-muted mt-2">
+                      {company.approvals}. Plans are sanctioned before construction starts, so your
+                      home is ready for loans and registration.
                     </p>
                   </div>
                 </div>
               )}
               {company.architects && (
-                <div className="flex gap-5 rounded-2xl bg-card p-8 shadow-soft">
-                  <DraftingCompass className="size-8 shrink-0 text-accent" aria-hidden="true" />
+                <div className="bg-card shadow-soft flex gap-5 rounded-2xl p-8">
+                  <DraftingCompass className="text-accent size-8 shrink-0" aria-hidden="true" />
                   <div>
                     <h3 className="text-h3">Architects</h3>
-                    <p className="mt-2 text-muted">
-                      Our buildings are designed with <strong className="text-ink">{company.architects.name}</strong>
+                    <p className="text-muted mt-2">
+                      Our buildings are designed with{' '}
+                      <strong className="text-ink">{company.architects.name}</strong>
                       {company.architects.address ? `, ${company.architects.address}` : ''}.
                     </p>
                   </div>
@@ -105,16 +119,16 @@ export default function AboutPage() {
       <section className="section bg-surface-alt" aria-labelledby="timeline-title">
         <div className="container-site">
           <SectionHeading id="timeline-title" eyebrow="Our journey" title="Project by project" />
-          <ol className="relative mt-12 space-y-6 border-l border-line pl-8 md:ml-4">
+          <ol className="border-line relative mt-12 space-y-6 border-l pl-8 md:ml-4">
             {timeline.map((p) => (
               <li key={p.slug} className="relative">
                 <span
-                  className="absolute top-8 -left-[2.4rem] size-3 rounded-full border-2 border-surface-alt bg-brand"
+                  className="border-surface-alt bg-brand absolute top-8 -left-[2.4rem] size-3 rounded-full border-2"
                   aria-hidden="true"
                 />
                 <Link
                   to={p.path}
-                  className="group flex flex-col gap-5 rounded-2xl bg-card p-4 shadow-soft transition-shadow hover:shadow-lift sm:flex-row sm:items-center"
+                  className="group bg-card shadow-soft hover:shadow-lift flex flex-col gap-5 rounded-2xl p-4 transition-shadow sm:flex-row sm:items-center"
                 >
                   {p.images.hero && (
                     <Img
@@ -128,28 +142,30 @@ export default function AboutPage() {
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusChip status={p.status} />
-                      {p.completedYear && <span className="text-sm text-muted">{p.completedYear}</span>}
+                      {p.completedYear && (
+                        <span className="text-muted text-sm">{p.completedYear}</span>
+                      )}
                     </div>
-                    <h3 className="mt-2 text-h3 group-hover:text-brand">{p.displayName}</h3>
-                    <p className="mt-1 text-sm text-muted">
+                    <h3 className="text-h3 group-hover:text-brand mt-2">{p.displayName}</h3>
+                    <p className="text-muted mt-1 text-sm">
                       {[p.configuration.bhk, p.configuration.floors].filter(Boolean).join(' · ')}
                     </p>
                   </div>
-                  <ArrowRight className="hidden size-5 text-brand sm:block" aria-hidden="true" />
+                  <ArrowRight className="text-brand hidden size-5 sm:block" aria-hidden="true" />
                 </Link>
               </li>
             ))}
             {projectsByStatus('upcoming').length === 0 && (
               <li className="relative">
                 <span
-                  className="absolute top-6 -left-[2.4rem] size-3 rounded-full border-2 border-surface-alt bg-status-upcoming"
+                  className="border-surface-alt bg-status-upcoming absolute top-6 -left-[2.4rem] size-3 rounded-full border-2"
                   aria-hidden="true"
                 />
                 <Link
                   to="/projects/upcoming"
-                  className="block rounded-2xl border border-dashed border-ink/20 p-6 text-muted hover:border-brand"
+                  className="border-ink/20 text-muted hover:border-brand block rounded-2xl border border-dashed p-6"
                 >
-                  <span className="font-display text-lg text-ink">Next: coming soon</span>
+                  <span className="font-display text-ink text-lg">Next: coming soon</span>
                   <span className="mt-1 block">{upcomingTeasers[0]?.teaser}</span>
                 </Link>
               </li>
