@@ -22,11 +22,11 @@ export default function Specifications({ items }: { items: Specification[] }) {
   return (
     <div ref={ref} className="grid items-start gap-x-8 gap-y-3 md:grid-cols-2">
       {items.map((s) => (
-        <details key={s.title} className="group rounded-2xl border border-line bg-card open:shadow-soft">
+        <details key={s.title} className="group rounded-2xl border border-line bg-card [&[open]]:shadow-soft">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-medium text-ink [&::-webkit-details-marker]:hidden">
             {s.title}
             <ChevronDown
-              className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+              className="size-5 shrink-0 text-muted transition-transform group-[[open]]:rotate-180"
               aria-hidden="true"
             />
           </summary>
