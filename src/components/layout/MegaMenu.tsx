@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { m } from 'framer-motion'
 import Img from '@/components/media/Img'
-import StatusChip from '@/components/ui/StatusChip'
 import { PROJECT_STATUSES, STATUS_LABEL, projectsByStatus, upcomingTeasers } from '@/data/projects'
 
 /** Desktop Projects dropdown: three columns (Current / Completed / Upcoming). */
@@ -46,7 +45,6 @@ export default function MegaMenu({ id, onNavigate }: { id: string; onNavigate: (
                         <span className="text-ink group-hover:text-brand block font-medium">
                           {p.name}, {p.location}
                         </span>
-                        <StatusChip status={p.status} className="mt-1" />
                       </span>
                     </Link>
                   </li>

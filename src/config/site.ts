@@ -5,7 +5,7 @@
 import { projects, projectsByStatus } from '@/data/projects'
 
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL || 'https://www.klytosconstructions.com'
+  import.meta.env.VITE_SITE_URL || 'https://klytosconstructions.vercel.app'
 ).replace(/\/$/, '')
 
 /* ---------------------------------------------------------------- maps */

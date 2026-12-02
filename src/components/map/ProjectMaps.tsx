@@ -1,6 +1,5 @@
 import { GOOGLE_MAPS_EMBED_KEY, MAP_PROVIDER } from '@/config/site'
 import { directionsUrl, projects, type Project } from '@/data/projects'
-import { statusText } from '@/components/ui/StatusChip'
 import MapFrame from './MapFrame'
 import type { MapPin } from './types'
 
@@ -12,7 +11,6 @@ export function projectPin(p: Project): MapPin | undefined {
     lng: p.coordinates.lng,
     title: p.displayName,
     status: p.status,
-    subtitle: statusText(p.status),
     href: p.path,
     thumb: p.images.hero,
     directions: directionsUrl(p),

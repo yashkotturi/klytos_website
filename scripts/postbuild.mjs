@@ -9,7 +9,7 @@ import { loadEnv } from 'vite'
 const ROOT = process.cwd()
 const DIST = path.join(ROOT, 'dist')
 const env = { ...loadEnv('production', ROOT, 'VITE_'), ...process.env }
-const SITE_URL = (env.VITE_SITE_URL || 'https://www.klytosconstructions.com').replace(/\/$/, '')
+const SITE_URL = (env.VITE_SITE_URL || 'https://klytosconstructions.vercel.app').replace(/\/$/, '')
 
 const data = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/projects.json'), 'utf8'))
 const isKnown = (v) => typeof v === 'string' && v.trim() && !/\bconfirm\b/i.test(v)

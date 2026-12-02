@@ -1,7 +1,6 @@
 import { ArrowRight, MapPin } from 'lucide-react'
 import Img from '@/components/media/Img'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import StatusChip from '@/components/ui/StatusChip'
 import { buttonClass } from '@/components/ui/Button'
 import { STATUS_LABEL, type Project } from '@/data/projects'
 import { imageAlt } from '@/lib/text'
@@ -48,7 +47,6 @@ export default function ProjectHero({ project: p }: { project: Project }) {
                 imgClassName="w-full h-auto"
               />
             )}
-            <StatusChip status={p.status} />
             <h1 className="text-display mt-4 text-white">{p.name}</h1>
             {p.tagline && (
               <p className="font-display text-h3 mt-3 text-white/90 italic">{p.tagline}</p>

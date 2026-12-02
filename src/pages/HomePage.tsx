@@ -5,7 +5,6 @@ import Hero, { HERO_SIZES } from '@/components/home/Hero'
 import Img from '@/components/media/Img'
 import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
-import StatusChip from '@/components/ui/StatusChip'
 import Tabs from '@/components/ui/Tabs'
 import InstagramIcon from '@/components/ui/InstagramIcon'
 import { ButtonAnchor, ButtonLink } from '@/components/ui/Button'
@@ -194,13 +193,6 @@ function MapSection() {
             title="Close to the metro, the highway and everyday life"
             intro="Our projects sit in established East Hyderabad neighbourhoods. Select a pin to see the project or get directions."
           />
-          <ul className="flex flex-wrap gap-3" aria-label="Map legend">
-            {PROJECT_STATUSES.filter((s) => projectsByStatus(s).length).map((s) => (
-              <li key={s}>
-                <StatusChip status={s} />
-              </li>
-            ))}
-          </ul>
         </div>
         <div className="mt-12">
           <PortfolioMap className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" />
@@ -334,7 +326,7 @@ export default function HomePage() {
           name: company.name,
           slogan: company.tagline,
           url: SITE_URL,
-          logo: `${SITE_URL}/favicon.svg`,
+          logo: `${SITE_URL}/brand/logo.png`,
           description: company.about,
           telephone: company.phones,
           ...(company.email ? { email: company.email } : {}),

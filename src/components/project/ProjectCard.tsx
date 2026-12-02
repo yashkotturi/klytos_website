@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import Img from '@/components/media/Img'
-import StatusChip from '@/components/ui/StatusChip'
 import { primaryArea, type Project } from '@/data/projects'
 import { imageAlt } from '@/lib/text'
 
@@ -27,7 +26,6 @@ export default function ProjectCard({
             objectPosition={project.images.heroPosition}
           />
         )}
-        <StatusChip status={project.status} className="shadow-soft absolute top-4 left-4" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <H className="text-h3">

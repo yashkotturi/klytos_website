@@ -4,7 +4,6 @@ import Seo from '@/components/layout/Seo'
 import PageHeader from '@/components/ui/PageHeader'
 import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
-import StatusChip from '@/components/ui/StatusChip'
 import Img from '@/components/media/Img'
 import { ButtonLink } from '@/components/ui/Button'
 import { principles } from '@/config/content'
@@ -141,7 +140,6 @@ export default function AboutPage() {
                   )}
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <StatusChip status={p.status} />
                       {p.completedYear && (
                         <span className="text-muted text-sm">{p.completedYear}</span>
                       )}

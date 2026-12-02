@@ -3,7 +3,6 @@ import { Link, NavLink } from 'react-router-dom'
 import { ChevronDown, Phone, X } from 'lucide-react'
 import { m } from 'framer-motion'
 import Logo from '@/components/ui/Logo'
-import StatusChip from '@/components/ui/StatusChip'
 import { buttonClass } from '@/components/ui/Button'
 import { PROJECT_STATUSES, STATUS_LABEL, company, projectsByStatus } from '@/data/projects'
 import { telHref } from '@/lib/text'
@@ -76,7 +75,6 @@ export default function MobileMenu({ id, onClose }: { id: string; onClose: () =>
                                 <span>
                                   {p.name}, {p.location}
                                 </span>
-                                <StatusChip status={p.status} />
                               </Link>
                             </li>
                           ))}
